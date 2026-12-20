@@ -1,0 +1,8 @@
+{
+  "scope": "人机接口设备（HID）报告读取器，校验设备在线、句柄代次、报告 ID 与短读/完整报告边界。",
+  "domain": "设备在位状态、句柄代次匹配与输入字节数共 32 组 HID 报告读取校验。",
+  "mutant": [
+    "    if !d.attached || d.gen != handle_gen {",
+    "    if !d.attached {"
+  ]
+}
