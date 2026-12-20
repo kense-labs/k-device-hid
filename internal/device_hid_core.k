@@ -1,4 +1,4 @@
-namespace core;
+namespace device_hid_core;
 
 import std;
 

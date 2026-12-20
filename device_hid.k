@@ -1,7 +1,7 @@
 namespace device_hid;
 
 import std;
-import .internal.core;
+import .internal.device_hid_core;
 
 struct HidDevice {
     attached:   bool = true,
@@ -27,7 +27,7 @@ fn read_report(d: const HidDevice&, handle_gen: i64, raw: const u8[:]) -> HidRep
     if !d.attached || d.gen != handle_gen {
         return HidReport { ok: false, rc: 1, .. };
     }
-    if !core::report_len_ok(raw.len, d.report_len) {
+    if !device_hid_core::report_len_ok(raw.len, d.report_len) {
         return HidReport { ok: false, rc: 2, .. };
     }
     let rid: i64 = raw[0];
