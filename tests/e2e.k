@@ -10,5 +10,9 @@ fn main() {
     let stale = device_hid::read_report(d, 1, buf[..]);
     assert(!stale.ok && stale.rc == 1);
     assert(device_hid::hid_diagnostic(stale.rc) == "HID device detached or stale handle");
+    assert(device_hid::hid_diagnostic(99) == "empty or oversized HID report payload");
+    var emp: u8[>..] = [];
+    let e2 = device_hid::read_report(d, 2, emp[..]);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
