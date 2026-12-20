@@ -1,6 +1,6 @@
 # k-device-hid
 
-K1123 · 人机接口设备 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1123 · 人机接口设备 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 人机接口设备（HID）报告读取器，校验设备在线、句柄代次、报告 ID 与短读/完整报告边界。
 
@@ -11,7 +11,7 @@ K1123 · 人机接口设备 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import device_hid;`：
 
 ```sh
-k add kense-labs/k-device-hid --version "^0.1.0"
+k add kense-labs/k-device-hid --version "^0.1.1"
 k lock
 k audit
 ```
