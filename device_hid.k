@@ -17,20 +17,20 @@ struct HidReport {
     short_read: bool = false,
 }
 
-fn hid_diagnostic(rc: i64) -> const u8[:] {
+inline fn hid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "HID device detached or stale handle"; }
     return "empty or oversized HID report payload";
 }
 
-fn read_report(d: const HidDevice&, handle_gen: i64, raw: const u8[:]) -> HidReport {
+inline fn read_report(d: const HidDevice&, handle_gen: i64, raw: const u8[:]) -> HidReport {
     if !d.attached || d.gen != handle_gen {
         return HidReport { ok: false, rc: 1, .. };
     }
     if !device_hid_core::report_len_ok(raw.len, d.report_len) {
         return HidReport { ok: false, rc: 2, .. };
     }
-    let rid: i64 = raw[0];
+    let rid: i64 = device_hid_core::_k_at(raw[..], 0);
     return HidReport {
         ok:         true,
         rc:         0,
